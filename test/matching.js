@@ -119,6 +119,27 @@ describe('Matching', function(){
 		assert.equal(regExp('Strase').test('Straße'), false);
 	});
 
+	it('Arabic hamza and madda',()=>{
+		testCombos(['ا','أ','إ','آ']);
+		testCombos(['و','ؤ']);
+		testCombos(['ي','ئ']);
+		testCombos(['احمد','أحمد']);
+		testCombos(['اسلام','إسلام']);
+		testCombos(['لا','لأ','ﻷ']);
+	});
+
+	// https://github.com/orchidjs/tom-select/issues/158
+	it('Arabic hamza as one or two code points',()=>{
+		testCombos(['\u{623}\u{647}\u{644}\u{627}','\u{627}\u{654}\u{647}\u{644}\u{627}','\u{627}\u{647}\u{644}\u{627}']);
+		testCombos(['\u{645}\u{633}\u{624}\u{648}\u{644}','\u{645}\u{633}\u{648}\u{654}\u{648}\u{644}']);
+	});
+
+	it('Should not match different Arabic letters',()=>{
+		assert.equal(regExp('احمد').test('محمد'), false);
+		assert.equal(regExp('أ').test('ؤ'), false);
+		assert.equal(regExp('ي').test('أ'), false);
+	});
+
 	it('...',() =>{
 		let combos = ['...','…','‥.','.‥'];
 		testCombos(combos);
