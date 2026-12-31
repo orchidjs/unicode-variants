@@ -13,8 +13,10 @@ export const code_points: TCodePoints = [[ 0, 65535 ]];
 // Yi, Lisu, Vai, Hangul, surrogates and private use.
 export const folding_code_points: TCodePoints = [[ 0x0000, 0x33FF ], [ 0xA640, 0xABFF ], [ 0xF900, 0xFFFF ]];
 
-// \u0653-\u0655 are the Arabic madda and hamza: أ إ آ => ا, ؤ => و, ئ => ي
-const accent_pat = '[\u0300-\u036F\u0653-\u0655\u{b7}\u{2be}\u{2bc}]';
+// Arabic madda and hamza: أ إ آ => ا, ؤ => و, ئ => ي
+const arabic_marks = '\u0653-\u0655';
+
+const accent_pat = `[\u0300-\u036F${arabic_marks}\u{b7}\u{2be}\u{2bc}]`;
 
 export let unicode_map: TUnicodeMap;
 
@@ -78,6 +80,8 @@ for( let latin in latin_condensed ){
 	}
 }
 
+
+const arabic_marks_reg = new RegExp(`[${arabic_marks}]`,'u');
 
 const convert_pat = new RegExp(Object.keys(latin_convert).join('|')+'|'+accent_pat,'gu');
 
@@ -197,6 +201,12 @@ export const generateSets = (code_points: TCodePoints): TUnicodeSets => {
 	for( let value of generator(code_points) ){
 		addMatching(value.folded,value.folded);
 		addMatching(value.folded,value.composed);
+
+		// أ can also be stored as two code points: \u{627}\u{654}
+		const decomposed = normalize(value.composed,'NFD');
+		if( arabic_marks_reg.test(decomposed) ){
+			addMatching(value.folded,decomposed);
+		}
 	}
 
 	return unicode_sets;
