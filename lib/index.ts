@@ -13,7 +13,8 @@ export const code_points: TCodePoints = [[ 0, 65535 ]];
 // Yi, Lisu, Vai, Hangul, surrogates and private use.
 export const folding_code_points: TCodePoints = [[ 0x0000, 0x33FF ], [ 0xA640, 0xABFF ], [ 0xF900, 0xFFFF ]];
 
-const accent_pat = '[\u0300-\u036F\u{b7}\u{2be}\u{2bc}]';
+// \u0653-\u0655 are the Arabic madda and hamza: أ إ آ => ا, ؤ => و, ئ => ي
+const accent_pat = '[\u0300-\u036F\u0653-\u0655\u{b7}\u{2be}\u{2bc}]';
 
 export let unicode_map: TUnicodeMap;
 
