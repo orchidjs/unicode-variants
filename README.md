@@ -10,6 +10,7 @@ Supported comparisons:
 * TM and ™
 * À, Á, Â, Ã, Ä, Å, Ⓐ and A
 * キロ and ㌔
+* أ, إ, آ and ا
 * and thousands more
 
 ## Example
