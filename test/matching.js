@@ -119,6 +119,21 @@ describe('Matching', function(){
 		assert.equal(regExp('Strase').test('Straße'), false);
 	});
 
+	it('Arabic hamza and madda',()=>{
+		testCombos(['ا','أ','إ','آ']);
+		testCombos(['و','ؤ']);
+		testCombos(['ي','ئ']);
+		testCombos(['احمد','أحمد']);
+		testCombos(['اسلام','إسلام']);
+		testCombos(['لا','لأ','ﻷ']);
+	});
+
+	it('Should not match different Arabic letters',()=>{
+		assert.equal(regExp('احمد').test('محمد'), false);
+		assert.equal(regExp('أ').test('ؤ'), false);
+		assert.equal(regExp('ي').test('أ'), false);
+	});
+
 	it('...',() =>{
 		let combos = ['...','…','‥.','.‥'];
 		testCombos(combos);
